@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cyber Hairclip: pinza de pelo con pantalla | El Taller</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      line-height: 1.65;
+    }
+
+    header {
+      background: #1c1c1c;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 2px solid #333;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #bbb;
+    }
+
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 35px 20px 55px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin: 35px 0 15px;
+    }
+
+    p, li {
+      color: #ccc;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    a {
+      color: #8fc7ff;
+    }
+
+    .intro, .panel {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #303030;
+      border-radius: 20px;
+      padding: 5px 11px;
+      margin: 8px 5px 0 0;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .buttons a {
+      display: inline-block;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      padding: 11px 15px;
+      border-radius: 7px;
+      margin: 12px 8px 0 0;
+    }
+
+    .buttons a:hover {
+      background: #555;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #080808;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 18px;
+      color: #d8e6d8;
+      overflow-x: auto;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    .note {
+      border-left: 4px solid #d44;
+      padding: 12px 15px;
+      background: #211818;
+      color: #ddd;
+      margin: 20px 0;
+    }
+
+    .video-contenedor {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid #444;
+      background: #000;
+    }
+
+    .video-contenedor iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #1c1c1c;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>💜 Cyber Hairclip</h1>
+    <p>Una pinza de pelo con pantalla que dice lo que tú quieras, hecha con ESP32 y Arduino</p>
+  </header>
+
+  <main>
+
+    <p><a href="index.html">← Volver a El Taller</a></p>
+
+    <section class="intro">
+      <p>
+        Pinza de pelo cyberpunk con una pantalla OLED que muestra el texto que quieras.
+        Lo cambias desde el móvil, sin aplicaciones y sin internet: la pinza crea su
+        propia red WiFi y una página web para escribir tu frase y elegir el efecto.
+      </p>
+      <div>
+        <span class="tag">ESP32</span>
+        <span class="tag">XIAO ESP32C3</span>
+        <span class="tag">OLED</span>
+        <span class="tag">Arduino</span>
+        <span class="tag">WiFi</span>
+      </div>
+      <div class="buttons">
+        <a href="cyber-hairclip/cyber_hairclip.ino" download>⬇ Descargar cyber_hairclip.ino</a>
+        <a href="https://github.com/Saurondroner/el-taller/tree/main/cyber-hairclip" target="_blank">📁 Ver en GitHub</a>
+      </div>
+    </section>
+
+    <h2>🧰 Qué necesitas</h2>
+    <ul>
+      <li>Placa <strong>Seeed Studio XIAO ESP32C3</strong> (lleva WiFi y cargador de batería integrado).</li>
+      <li>Pantalla <strong>OLED 0,91" 128x32 SSD1306</strong> con conexión I2C.</li>
+      <li>Batería <strong>LiPo 3,7 V de unos 400 mAh con placa de protección</strong> (que admita carga a 380 mA).</li>
+      <li>Un interruptor pequeño, cable fino, tubo termorretráctil, pegamento caliente y una pinza de pelo grande.</li>
+    </ul>
+
+    <h2>🔌 1. Conexiones</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>VCC</strong> de la pantalla → pin <strong>3V3</strong> de la placa</li>
+        <li><strong>GND</strong> → <strong>GND</strong></li>
+        <li><strong>SDA</strong> → pin <strong>D4</strong></li>
+        <li><strong>SCL</strong> → pin <strong>D5</strong></li>
+      </ul>
+      <p>
+        Batería: en la parte de abajo de la placa hay dos contactos, <strong>BAT+</strong> y <strong>BAT-</strong>.
+        El cable rojo va a BAT+ pasando por el interruptor; el negro, a BAT-.
+      </p>
+    </div>
+    <div class="note"><strong>Ojo:</strong> no inviertas la batería. Si la conectas al revés, la placa puede estropearse y la batería calentarse.</div>
+
+    <h2>🛠️ 2. Montaje</h2>
+    <ol>
+      <li>Suelda los cuatro cables de la pantalla, cortos pero sin tirantez, y cubre cada soldadura con termorretráctil.</li>
+      <li>Pega la pantalla en la parte delantera de la pinza, mirando hacia fuera.</li>
+      <li>Pon la placa, la batería y el interruptor detrás, en una cajita impresa en 3D o protegidos con cinta.</li>
+      <li>Deja el USB-C accesible para cargar y el interruptor a mano.</li>
+      <li>Antes de encender, comprueba que ningún cable pelado toca a otro.</li>
+    </ol>
+
+    <h2>💻 3. Programarla con Arduino</h2>
+    <ol>
+      <li>Arduino IDE → <strong>Preferencias</strong> → <em>Gestor de URLs adicionales de tarjetas</em>, pega:</li>
+    </ol>
+    <pre><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></pre>
+    <ol start="2">
+      <li><strong>Gestor de placas</strong>: instala <strong>esp32</strong> (Espressif Systems) y elige la placa <strong>XIAO_ESP32C3</strong>.</li>
+      <li><strong>Gestor de librerías</strong>: instala <strong>Adafruit SSD1306</strong> y <strong>Adafruit GFX Library</strong>.</li>
+      <li>Descarga el código, cambia la clave del WiFi por una tuya (mínimo 8 caracteres) y súbelo a la placa por USB-C.</li>
+    </ol>
+
+    <h2>📱 4. Cómo se usa</h2>
+    <ol>
+      <li>Enciende la pinza.</li>
+      <li>En el móvil, conéctate a la red WiFi <strong>CyberClip</strong> (clave por defecto: <code>cyber1234</code>). Si el móvil avisa de que no hay internet, dile que se quede conectado.</li>
+      <li>Abre el navegador y entra en <strong>http://192.168.4.1</strong></li>
+      <li>Escribe tu texto, elige el efecto (<strong>Fijo, Desplazar, Parpadeo o Glitch</strong>) y pulsa <strong>ENVIAR</strong>.</li>
+    </ol>
+    <p>
+      El texto se guarda aunque apagues. El WiFi se apaga solo a los 5 minutos para ahorrar batería;
+      para cambiar el texto otra vez, apaga y enciende. La pantalla no muestra tildes (el código las quita) ni emojis.
+    </p>
+
+    <div class="note">
+      <strong>Seguridad:</strong> usa siempre una LiPo con placa de protección. Para cargar, deja el interruptor
+      encendido, y nunca la cargues puesta en el pelo ni sin vigilar. Si la batería se hincha o se calienta mucho,
+      deja de usarla. Aísla bien las soldaduras y no la mojes.
+    </div>
+
+    <h2>📄 Código completo</h2>
+    <p>Cópialo y pégalo en el Arduino IDE, o descárgalo con el botón.</p>
+    <div class="buttons">
+      <a href="cyber-hairclip/cyber_hairclip.ino" download>⬇ Descargar código</a>
+      <a href="https://github.com/Saurondroner/el-taller/tree/main/cyber-hairclip" target="_blank">📁 Ver en GitHub</a>
+    </div>
+    <pre><code>/*
+  CYBER HAIRCLIP - pinza de pelo con pantalla
+  ---------------------------------------------
+  Placa:     Seeed Studio XIAO ESP32C3
+  Pantalla:  OLED 0,91&quot; 128x32 SSD1306 (I2C, dirección 0x3C)
+  Batería:   LiPo 3,7 V con protección (400 mAh aprox.) soldada a los pads
+             BAT+ / BAT- de la parte de abajo de la XIAO, con un interruptor en
+             el cable rojo. La XIAO carga la batería por el USB-C (a ~380 mA)
+             SOLO con el interruptor encendido. La batería debe admitir esa corriente.
+
+  Conexiones (OLED -&gt; XIAO):
+    VCC -&gt; 3V3      GND -&gt; GND
+    SDA -&gt; D4       SCL -&gt; D5
+
+  Cómo se usa:
+    1. Enciende la pinza.
+    2. En el móvil, conéctate a la red WiFi &quot;CyberClip&quot; (clave: cyber1234).
+       Si avisa de que no hay internet, dile que se quede conectado.
+    3. Abre el navegador y entra en 192.168.4.1
+    4. Escribe tu texto, elige el efecto y pulsa ENVIAR.
+    El texto se guarda aunque apagues. El WiFi se apaga solo a los
+    5 minutos para ahorrar batería (apaga y enciende para cambiar el texto).
+
+  Librerías (Gestor de librerías): &quot;Adafruit SSD1306&quot; y &quot;Adafruit GFX Library&quot;
+  Placa: paquete &quot;esp32&quot; de Espressif -&gt; &quot;XIAO_ESP32C3&quot;
+*/
+
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;Preferences.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+
+// ---------- AJUSTES ----------
+const char* RED_WIFI = &quot;CyberClip&quot;;
+const char* CLAVE    = &quot;cyber1234&quot;;     // mínimo 8 caracteres. ¡Cámbiala!
+const unsigned long WIFI_MINUTOS = 5;   // minutos con el WiFi encendido
+
+Adafruit_SSD1306 pantalla(128, 32, &amp;Wire, -1);
+WebServer servidor(80);
+Preferences memoria;
+
+String texto = &quot;CYBER&quot;;
+int modo = 1;                 // 0 fijo, 1 desplazar, 2 parpadeo, 3 glitch
+int x = 128;                  // posición del texto al desplazar
+bool wifiEncendido = true;
+
+// La fuente de la pantalla no tiene tildes: las quitamos
+String limpiar(String s) {
+  const char* con[] = {&quot;á&quot;,&quot;é&quot;,&quot;í&quot;,&quot;ó&quot;,&quot;ú&quot;,&quot;Á&quot;,&quot;É&quot;,&quot;Í&quot;,&quot;Ó&quot;,&quot;Ú&quot;,&quot;ñ&quot;,&quot;Ñ&quot;,&quot;ü&quot;,&quot;Ü&quot;,&quot;¡&quot;,&quot;¿&quot;};
+  const char* sin[] = {&quot;a&quot;,&quot;e&quot;,&quot;i&quot;,&quot;o&quot;,&quot;u&quot;,&quot;A&quot;,&quot;E&quot;,&quot;I&quot;,&quot;O&quot;,&quot;U&quot;,&quot;n&quot;,&quot;N&quot;,&quot;u&quot;,&quot;U&quot;,&quot;!&quot;,&quot;?&quot;};
+  for (int i = 0; i &lt; 16; i++) s.replace(con[i], sin[i]);
+  return s;
+}
+
+// ---------- LA PÁGINA WEB QUE VES EN EL MÓVIL ----------
+const char PAGINA[] PROGMEM = R&quot;rawliteral(
+&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;CyberClip&lt;/title&gt;&lt;style&gt;
+body{background:#0b0716;color:#fff;font-family:monospace;text-align:center;padding:30px}
+h1{color:#ff2bd6;text-shadow:0 0 12px #ff2bd6}
+input,select,button{font:inherit;font-size:20px;width:90%;padding:12px;margin:10px 0;
+border-radius:10px;border:2px solid #00f0ff;background:#140d26;color:#fff}
+button{background:#ff2bd6;border-color:#ff2bd6;font-weight:bold}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;CYBER CLIP&lt;/h1&gt;
+&lt;form action=&quot;/enviar&quot;&gt;
+&lt;input name=&quot;t&quot; maxlength=&quot;40&quot; placeholder=&quot;Escribe tu texto&quot; required&gt;
+&lt;select name=&quot;m&quot;&gt;
+&lt;option value=&quot;0&quot;&gt;Fijo&lt;/option&gt;&lt;option value=&quot;1&quot; selected&gt;Desplazar&lt;/option&gt;
+&lt;option value=&quot;2&quot;&gt;Parpadeo&lt;/option&gt;&lt;option value=&quot;3&quot;&gt;Glitch&lt;/option&gt;
+&lt;/select&gt;
+&lt;button&gt;ENVIAR&lt;/button&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;
+)rawliteral&quot;;
+
+void paginaInicio() {
+  servidor.send(200, &quot;text/html; charset=utf-8&quot;, PAGINA);
+}
+
+void recibirTexto() {
+  if (servidor.hasArg(&quot;t&quot;)) {
+    texto = limpiar(servidor.arg(&quot;t&quot;));
+    modo  = servidor.arg(&quot;m&quot;).toInt();
+    memoria.putString(&quot;texto&quot;, texto);   // se guarda aunque apagues
+    memoria.putInt(&quot;modo&quot;, modo);
+    x = 128;
+  }
+  servidor.send(200, &quot;text/html; charset=utf-8&quot;,
+    &quot;&lt;body style=&#x27;background:#0b0716;color:#00f0ff;font:24px monospace;text-align:center;padding:40px&#x27;&gt;&quot;
+    &quot;&amp;iexcl;Enviado! &lt;br&gt;&lt;br&gt;&lt;a style=&#x27;color:#ff2bd6&#x27; href=&#x27;/&#x27;&gt;Volver&lt;/a&gt;&lt;/body&gt;&quot;);
+}
+
+// ---------- SETUP ----------
+void setup() {
+  setCpuFrequencyMhz(80);                         // menos consumo
+  Wire.begin();                                   // SDA = D4, SCL = D5
+  pantalla.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  pantalla.setTextWrap(false);
+  pantalla.setTextColor(SSD1306_WHITE);
+
+  memoria.begin(&quot;clip&quot;, false);
+  texto = memoria.getString(&quot;texto&quot;, &quot;CYBER&quot;);
+  modo  = memoria.getInt(&quot;modo&quot;, 1);
+
+  WiFi.softAP(RED_WIFI, CLAVE);                   // la pinza crea su propia red
+  servidor.on(&quot;/&quot;, paginaInicio);
+  servidor.on(&quot;/enviar&quot;, recibirTexto);
+  servidor.begin();
+
+  // pequeña animación de arranque
+  for (int i = 0; i &lt; 128; i += 8) {
+    pantalla.clearDisplay();
+    pantalla.drawFastHLine(0, 15, i, SSD1306_WHITE);
+    pantalla.drawFastHLine(128 - i, 16, i, SSD1306_WHITE);
+    pantalla.display();
+    delay(15);
+  }
+}
+
+// ---------- LOOP ----------
+void loop() {
+  if (wifiEncendido) {
+    servidor.handleClient();
+    if (millis() &gt; WIFI_MINUTOS * 60000UL) {      // apagar WiFi para ahorrar batería
+      WiFi.softAPdisconnect(true);
+      WiFi.mode(WIFI_OFF);
+      wifiEncendido = false;
+    }
+  }
+  dibujar();
+}
+
+// centrado si cabe; si es largo, se desplaza
+int posicion(int ancho) {
+  if (ancho &lt;= 128) return (128 - ancho) / 2;
+  x -= 2; if (x &lt; -ancho) x = 128;
+  return x;
+}
+
+void dibujar() {
+  int ancho = texto.length() * 12;                // cada letra mide 12 px a tamaño 2
+  pantalla.clearDisplay();
+  pantalla.setTextSize(2);
+
+  if (modo == 0) {                                // FIJO (si no cabe, se desplaza)
+    if (ancho &lt;= 128) {
+      pantalla.setCursor((128 - ancho) / 2, 9);
+    } else {
+      pantalla.setCursor(x, 9);
+      x -= 2; if (x &lt; -ancho) x = 128;
+    }
+    pantalla.print(texto);
+  }
+  else if (modo == 1) {                           // DESPLAZAR
+    pantalla.setCursor(x, 9);
+    pantalla.print(texto);
+    x -= 2; if (x &lt; -ancho) x = 128;
+  }
+  else if (modo == 2) {                           // PARPADEO
+    int px = posicion(ancho);                     // sigue moviéndose aunque parpadee
+    if ((millis() / 400) % 2 == 0) {
+      pantalla.setCursor(px, 9);
+      pantalla.print(texto);
+    }
+  }
+  else {                                          // GLITCH
+    int dx = random(-3, 4), dy = random(-2, 3);
+    pantalla.setCursor(posicion(ancho) + dx, 9 + dy);
+    pantalla.print(texto);
+    if (random(10) &lt; 3) {                         // líneas de interferencia
+      int y = random(32);
+      pantalla.fillRect(0, y, 128, random(1, 3), SSD1306_INVERSE);
+    }
+  }
+
+  pantalla.drawRect(0, 0, 128, 32, SSD1306_WHITE); // marco &quot;cyber&quot;
+  pantalla.display();
+  delay(20);
+}
+</code></pre>
+
+  </main>
+
+  <footer>
+    🛠️ El Taller · EPIK4L
+  </footer>
+
+</body>
+</html>
