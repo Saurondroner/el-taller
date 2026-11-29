@@ -39,4 +39,4 @@ El texto se guarda aunque apagues. El WiFi se apaga solo a los 5 minutos para ah
 - Si la batería se hincha o se calienta mucho, deja de usarla.
 - Aísla bien todas las soldaduras y no la mojes.
 
-📺 Vídeo completo con el montaje paso a paso en el canal.
+📺 Vídeo completo con el montaje paso a paso: https://www.youtube.com/watch?v=hoIBuB7kjsA
