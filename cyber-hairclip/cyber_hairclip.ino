@@ -159,8 +159,9 @@ void dibujar() {
     x -= 2; if (x < -ancho) x = 128;
   }
   else if (modo == 2) {                           // PARPADEO
+    int px = posicion(ancho);                     // sigue moviéndose aunque parpadee
     if ((millis() / 400) % 2 == 0) {
-      pantalla.setCursor(posicion(ancho), 9);
+      pantalla.setCursor(px, 9);
       pantalla.print(texto);
     }
   }
