@@ -19,3 +19,5 @@ El código viene en modo prueba (**1 segundo = 1 día**). Para usarlo de verdad,
 Si no se ve texto, cambia la dirección `0x27` por `0x3F`.
 
 Página del proyecto: https://saurondroner.github.io/el-taller/contador-navidad.html
+
+📺 Vídeo: https://youtu.be/BCvPRRDuOJc
