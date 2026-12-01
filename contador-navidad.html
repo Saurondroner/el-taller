@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contador de Adviento con Arduino | El Taller</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      line-height: 1.65;
+    }
+
+    header {
+      background: #1c1c1c;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 2px solid #333;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #bbb;
+    }
+
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 35px 20px 55px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin: 35px 0 15px;
+    }
+
+    p, li {
+      color: #ccc;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    a {
+      color: #8fc7ff;
+    }
+
+    .intro, .panel {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #303030;
+      border-radius: 20px;
+      padding: 5px 11px;
+      margin: 8px 5px 0 0;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .buttons a {
+      display: inline-block;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      padding: 11px 15px;
+      border-radius: 7px;
+      margin: 12px 8px 0 0;
+    }
+
+    .buttons a:hover {
+      background: #555;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #080808;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 18px;
+      color: #d8e6d8;
+      overflow-x: auto;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    .note {
+      border-left: 4px solid #d44;
+      padding: 12px 15px;
+      background: #211818;
+      color: #ddd;
+      margin: 20px 0;
+    }
+
+    .video-contenedor {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid #444;
+      background: #000;
+    }
+
+    .video-contenedor iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #1c1c1c;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎄 Contador de Adviento</h1>
+    <p>Un Arduino Uno y una pantalla LCD que te dicen cuántos días faltan para Navidad</p>
+  </header>
+
+  <main>
+
+    <p><a href="index.html">← Volver a El Taller</a></p>
+
+    <section class="intro">
+      <p>
+        Un contador de Navidad muy sencillo: la pantalla muestra «Contador Navidad» y debajo
+        los días que faltan. Cada día baja uno, y el día 24 aparece «Feliz Navidad!».
+        Puedes montarlo de verdad o probarlo gratis en el simulador Tinkercad.
+      </p>
+      <div>
+        <span class="tag">Arduino Uno</span>
+        <span class="tag">LCD 16x2 I2C</span>
+        <span class="tag">Tinkercad</span>
+        <span class="tag">Navidad</span>
+      </div>
+      <div class="buttons">
+        <a href="contador-navidad/contador_navidad.ino" download>⬇ Descargar contador_navidad.ino</a>
+        <a href="https://github.com/Saurondroner/el-taller/tree/main/contador-navidad" target="_blank">📁 Ver en GitHub</a>
+      </div>
+    </section>
+
+    <img src="contador-navidad/simulacion.jpg" alt="Simulación en Tinkercad: Arduino Uno conectado a una pantalla LCD que muestra Faltan 24 dias" style="width:100%;border-radius:12px;margin:10px 0 20px">
+
+    <h2>🧰 Qué necesitas</h2>
+    <ul>
+      <li>Placa <strong>Arduino Uno</strong> y su cable USB.</li>
+      <li>Pantalla <strong>LCD 16x2 con módulo I2C</strong> (la que solo tiene 4 pines).</li>
+      <li>4 cables.</li>
+      <li>O nada de esto: puedes hacerlo entero en <strong>Tinkercad</strong>, que es gratis y funciona en el navegador.</li>
+    </ul>
+
+    <h2>🔌 1. Conexiones</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>GND</strong> de la pantalla → <strong>GND</strong> del Arduino</li>
+        <li><strong>VCC</strong> → <strong>5V</strong></li>
+        <li><strong>SDA</strong> → pin <strong>A4</strong></li>
+        <li><strong>SCL</strong> → pin <strong>A5</strong></li>
+      </ul>
+    </div>
+
+    <h2>💻 2. Programarlo</h2>
+    <ol>
+      <li>En el Arduino IDE, abre el <strong>Gestor de librerías</strong> e instala <strong>LiquidCrystal I2C</strong>.</li>
+      <li>Descarga el código, ábrelo y súbelo al Arduino.</li>
+      <li>En Tinkercad: pulsa <strong>Código</strong>, elige <strong>Texto</strong>, pega el código e <strong>Iniciar simulación</strong>.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Importante:</strong> el código viene en modo prueba, donde <strong>1 segundo = 1 día</strong>, para que veas
+      la cuenta atrás entera en medio minuto. Para usarlo de verdad, cambia <code>MS_POR_DIA = 1000</code> por
+      <code>MS_POR_DIA = 86400000UL</code> (24 horas). Si la pantalla se enciende pero no sale texto, cambia la dirección
+      <code>0x27</code> por <code>0x3F</code>.
+    </div>
+
+    <h2>📄 Código completo</h2>
+    <p>Cópialo y pégalo, o descárgalo con el botón.</p>
+    <div class="buttons">
+      <a href="contador-navidad/contador_navidad.ino" download>⬇ Descargar código</a>
+      <a href="https://github.com/Saurondroner/el-taller/tree/main/contador-navidad" target="_blank">📁 Ver en GitHub</a>
+    </div>
+    <pre><code>// ------------------------------------------------------------
+// Contador de Adviento con Arduino Uno y LCD 16x2 I2C
+// Muestra cuántos días faltan para Navidad: &quot;Faltan 24 dias&quot;...
+// ------------------------------------------------------------
+//
+// Conexiones (LCD I2C -&gt; Arduino Uno):
+//   GND -&gt; GND     VCC -&gt; 5V     SDA -&gt; A4     SCL -&gt; A5
+//
+// Librería: &quot;LiquidCrystal I2C&quot; (Gestor de librerías)
+// En Tinkercad funciona igual con la pantalla &quot;LCD 16 x 2 (I2C)&quot;.
+
+#include &lt;Wire.h&gt;                // Comunicación I2C
+#include &lt;LiquidCrystal_I2C.h&gt;   // Control del LCD por I2C
+
+// LCD en la dirección 0x27, 16 columnas y 2 filas
+// (si no ves nada, prueba con 0x3F)
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Duración de un &quot;día&quot; en milisegundos.
+// Simulación: 1000 ms (1 segundo = 1 día) para verlo rápido.
+// En el proyecto real: 86400000UL (24 horas).
+const unsigned long MS_POR_DIA = 1000;
+
+// Último día del calendario de Adviento
+const int DIA_FINAL = 24;
+
+int diaActual = 0;                 // Días que han pasado
+int faltanAnterior = -1;           // Último número mostrado
+unsigned long ultimoCambio = 0;    // Momento del último cambio de día
+
+// Borra la segunda línea y escribe un texto en ella
+void escribirLinea2(const char* texto) {
+  lcd.setCursor(0, 1);
+  lcd.print(&quot;                &quot;);   // 16 espacios
+  lcd.setCursor(0, 1);
+  lcd.print(texto);
+}
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Contador Navidad&quot;);
+  ultimoCambio = millis();
+}
+
+void loop() {
+  // ¿Ha pasado un día?
+  if (millis() - ultimoCambio &gt;= MS_POR_DIA &amp;&amp; diaActual &lt; DIA_FINAL) {
+    diaActual++;
+    ultimoCambio += MS_POR_DIA;
+  }
+
+  int faltan = DIA_FINAL - diaActual;
+
+  // Solo reescribimos la pantalla cuando cambia el número
+  if (faltan != faltanAnterior) {
+    faltanAnterior = faltan;
+    char linea[17];
+    if (faltan &gt; 1) {
+      snprintf(linea, sizeof(linea), &quot;Faltan %d dias&quot;, faltan);
+    } else if (faltan == 1) {
+      snprintf(linea, sizeof(linea), &quot;Falta 1 dia!&quot;);
+    } else {
+      snprintf(linea, sizeof(linea), &quot;Feliz Navidad!&quot;);
+    }
+    escribirLinea2(linea);
+  }
+}
+</code></pre>
+
+  </main>
+
+  <footer>
+    🛠️ El Taller · EPIK4L
+  </footer>
+
+</body>
+</html>
